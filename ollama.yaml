@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ollama}
+spec:
+  selector: {matchLabels: {app: ollama}}
+  template:
+    metadata: {labels: {app: ollama}}
+    spec:
+      containers:
+      - name: ollama
+        image: ollama/ollama
+        ports: [{containerPort: 11434}]
+        volumeMounts: [{name: models, mountPath: /root/.ollama}]
+      volumes:
+      - name: models
+        hostPath: {path: /data/ollama, type: DirectoryOrCreate}
